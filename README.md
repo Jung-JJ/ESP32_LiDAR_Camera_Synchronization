@@ -102,8 +102,9 @@ Camera와 LiDAR의 Trigger 입력 논리가 서로 달랐기 때문에 NOT Gate�
 <img src="images/prototype.jpg" width="600">
 </p>
 
-실제 GPS를 연결하기 전 두 개의 ESP32를 이용하여 1Hz 테스트 신호를 생성하고 Trigger 동작을 먼저 검증하였다.
+u-blox C099-F9P GPS와 ESP32를 브레드보드 환경에서 연결하여 Time Pulse(TP) 신호와 UART 통신을 확인하였다.
 
+GPS의 TP(Time Pulse)를 ESP32의 GPIO 입력으로 연결하여 Trigger 생성 기준 신호로 사용하였으며, UART를 이용한 GPS 데이터 전달 기능도 함께 구현하였다.
 ---
 
 # Signal Verification
