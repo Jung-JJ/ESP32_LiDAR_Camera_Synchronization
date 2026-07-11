@@ -21,9 +21,10 @@ GPS의 Time Pulse(TP)를 기준 신호로 사용하여 ESP32에서 30Hz Trigger�
 > 프로젝트에서 사용한 전체 시스템
 
 ```text
-          GPS (1Hz Time Pulse)
+                  GPS
+          (1Hz Time Pulse)
                   │
-                           ▼
+                  ▼
                ESP32
       ┌─────────────────────┐
       │ GPIO Interrupt      │
@@ -32,13 +33,22 @@ GPS의 Time Pulse(TP)를 기준 신호로 사용하여 ESP32에서 30Hz Trigger�
       └─────────────────────┘
           │             │
           │             │
-               ▼                   ▼
+          ▼             ▼
  Basler Camera      NOT Gate
     Trigger             │
-                                    ▼
+                         ▼
                   LiDAR Trigger
 
 ```
+
+### 동작 흐름
+
+1. GPS의 **1Hz Time Pulse(TP)** 를 ESP32의 GPIO 인터럽트 입력으로 사용
+2. ESP32 Hardware Timer를 이용하여 **30Hz Trigger** 생성
+3. 생성된 Trigger는 **Basler Camera**에 직접 입력
+4. **LiDAR는 Trigger 입력 논리에 맞추기 위해 NOT Gate를 거쳐 입력**
+5. Camera와 LiDAR 데이터는 Ethernet을 통해 PC로 전송
+6. 동일한 기준 신호를 기반으로 센서 데이터를 취득하여 Hardware Synchronization을 수행
 
 ---
 
