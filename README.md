@@ -138,7 +138,7 @@ https://youtube.com/shorts/ZMCQHByKL-s
 
 GPS Time Pulse(1Hz)와 ESP32에서 생성한 30Hz Trigger 신호를 오실로스코프로 측정하여 기준 신호를 기준으로 Trigger가 정상적으로 생성되는 것을 확인하였다.
 
-또한 생성된 Trigger를 LiDAR와 Basler Camera에 입력하여 동일한 기준 시점에서 동작하는 것을 검증하였다.
+생성한 Trigger를 LiDAR와 Basler Camera 입력에 연결하고, GPS Time Pulse와 30 Hz Trigger의 파형 및 기준 시점은 오실로스코프로 확인하였다. 센서 데이터 간 시간 오차는 별도로 측정하지 않았다.
 
 ---
 
@@ -163,7 +163,7 @@ GPS Time Pulse(1Hz)와 ESP32에서 생성한 30Hz Trigger 신호를 오실로스
 * UART 기반 GPS 데이터 전달 기능 구현 및 테스트
 * LiDAR Trigger 입력을 위한 NOT Gate 회로 적용
 * 오실로스코프를 이용한 Trigger 신호 검증
-* LiDAR와 Basler Camera의 Hardware Synchronization 확인
+* LiDAR·Camera 입력용 Trigger 생성 및 신호 타이밍 확인
 * Reset 이후에도 기준 신호를 이용한 Trigger 재동기화 확인
 
 ---
@@ -178,7 +178,7 @@ GPS Time Pulse(1Hz)와 ESP32에서 생성한 30Hz Trigger 신호를 오실로스
 
 프로젝트 진행 중 문제가 발생했을 때 인터넷 자료와 데이터시트를 찾아보며 원인을 분석하는 과정을 처음 경험하였고, 이후 임베디드 프로젝트를 수행할 때 데이터시트를 참고하는 습관을 갖게 되었다.
 
-비록 GPS 기반 데이터 전달 기능은 최종 시스템에 적용하지 못했지만, ESP32를 이용한 Trigger 생성과 LiDAR–Camera Hardware Synchronization은 정상적으로 구현 및 검증할 수 있었으며, 하드웨어와 소프트웨어가 함께 동작하는 임베디드 시스템 개발 과정을 경험할 수 있었다.
+비록 GPS 기반 데이터 전달 기능은 최종 시스템에 적용하지 못했지만, ESP32 기반 Trigger 생성과 기준 신호 재동기화를 구현하고, 오실로스코프로 출력 신호를 확인했으며, 하드웨어와 소프트웨어가 함께 동작하는 임베디드 시스템 개발 과정을 경험할 수 있었다.
 
 ---
 
